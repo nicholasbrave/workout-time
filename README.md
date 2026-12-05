@@ -17,4 +17,4 @@ npm run dev
 2. Commit and push to `main`. GitHub Actions builds the app and publishes it to GitHub Pages.
 3. Open the app on your phone, go to the Workout or Log tab, and tap **Reload** on the "New version available" banner.
 
-Workouts and history are stored on the device (localStorage), not on the server.
+Workouts and history are stored on the device (localStorage), not on the server. To move them to another install, use **Backup** at the bottom of the Log tab: Copy backup on one, Restore on the other.

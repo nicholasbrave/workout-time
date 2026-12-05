@@ -158,7 +158,30 @@ export function useStore() {
     setData((d) => (d.sessions.some((x) => x.id === s.id) ? d : { ...d, sessions: [...d.sessions, s] }));
   }, []);
 
-  return { data, saveWorkout, setCues, setFeatured, addSession, updateSession, deleteSession, restoreSession };
+  /** Replace everything on this device, e.g. from a backup. */
+  const replaceAll = useCallback((d: Data) => setData(d), []);
+
+  return { data, saveWorkout, setCues, setFeatured, addSession, updateSession, deleteSession, restoreSession, replaceAll };
+}
+
+const BACKUP_TAG = 'workout-time-backup';
+
+/** Everything on this device as text, for moving to another install. */
+export const toBackup = (d: Data) =>
+  JSON.stringify({ app: BACKUP_TAG, version: 1, exportedAt: new Date().toISOString(), data: d });
+
+/** Reads a backup (or raw saved data); null if the text isn't one. */
+export function parseBackup(text: string): Data | null {
+  try {
+    const o = JSON.parse(text.trim());
+    const d = o?.app === BACKUP_TAG ? o.data : o;
+    if (d && Array.isArray(d.workouts) && Array.isArray(d.sessions) && d.cues && typeof d.featuredId === 'string') {
+      return { ...d, userName: typeof d.userName === 'string' ? d.userName : '' } as Data;
+    }
+  } catch {
+    /* not JSON */
+  }
+  return null;
 }
 
 export type Store = ReturnType<typeof useStore>;

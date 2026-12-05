@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Go } from '../App';
 import { fmtTime, sessionsFor, type Session, type Store } from '../store';
 import { SwipeRow } from '../components/SwipeRow';
+import { Backup } from '../components/Backup';
 import { accentVars } from '../theme';
 import { ChevronDown } from '../components/Icons';
 
@@ -139,6 +140,7 @@ export function Log({ store, go, workoutId }: { store: Store; go: Go; workoutId?
           })}
         </ul>
         {all.length > 0 && <span className="muted" style={{ fontSize: 12, textAlign: 'center', padding: '4px 0 8px' }}>Swipe left on a session to delete it</span>}
+        <Backup store={store} />
       </main>
 
       {undo && (

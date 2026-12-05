@@ -251,7 +251,7 @@ h1.page-title { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0
 /* ---------- page swiping ---------- */
 .app { overflow-x: clip; }
 .pager { flex: 1; display: flex; flex-direction: column; touch-action: pan-y; }
-.pager-page { flex: 1; display: flex; flex-direction: column; will-change: transform; }
+.pager-page { flex: 1; display: flex; flex-direction: column; } /* no will-change: it would trap position:fixed children (toast, sheets) */
 /* The bottom nav lives outside the page, so tab pages fill the space above it. */
 .app.has-nav .pager-page > .screen { min-height: 0; }
 .pager-peek {
@@ -269,3 +269,18 @@ h1.page-title { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0
   overflow-wrap: break-word; /* only splits a word that can't fit even at the minimum size */
   hyphens: manual;
 }
+
+/* ---------- backup sheet ---------- */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 20;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet {
+  width: min(430px, 100%);
+  background: var(--surface); border-radius: 24px 24px 0 0;
+  padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); gap: 10px;
+  animation: sheet-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.backup-text { height: 160px; padding: 12px; font-size: 13px; font-weight: 400; font-family: ui-monospace, monospace; resize: none; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(40px); } }
