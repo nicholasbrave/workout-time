@@ -7,6 +7,7 @@ import { GetReady } from './screens/GetReady';
 import { Timer } from './screens/Timer';
 import { Summary } from './screens/Summary';
 import { Log } from './screens/Log';
+import { Entry } from './screens/Entry';
 import { UpdateBanner } from './components/UpdateBanner';
 import { BottomNav } from './components/BottomNav';
 import { Pager } from './components/Pager';
@@ -17,7 +18,8 @@ export type Route =
   | { name: 'ready'; workoutId: string }
   | { name: 'timer'; workoutId: string }
   | { name: 'summary'; sessionId: string; justSaved?: boolean }
-  | { name: 'log'; workoutId?: string };
+  | { name: 'log'; workoutId?: string }
+  | { name: 'entry'; workoutId?: string };
 
 export type Go = (r: Route) => void;
 
@@ -57,6 +59,8 @@ export default function App() {
         return <Summary key={r.sessionId} store={store} go={setRoute} sessionId={r.sessionId} justSaved={r.justSaved} />;
       case 'log':
         return <Log store={store} go={setRoute} workoutId={r.workoutId} />;
+      case 'entry':
+        return <Entry store={store} go={setRoute} workoutId={r.workoutId} />;
     }
   };
 

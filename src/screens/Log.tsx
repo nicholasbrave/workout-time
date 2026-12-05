@@ -4,7 +4,7 @@ import { fmtTime, sessionsFor, type Session, type Store } from '../store';
 import { SwipeRow } from '../components/SwipeRow';
 import { Backup } from '../components/Backup';
 import { accentVars } from '../theme';
-import { ChevronDown } from '../components/Icons';
+import { ChevronDown, PlusIcon } from '../components/Icons';
 
 const RANGES = { '1M': 31, '3M': 92, All: Infinity } as const;
 type Range = keyof typeof RANGES;
@@ -55,7 +55,18 @@ export function Log({ store, go, workoutId }: { store: Store; go: Go; workoutId?
   return (
     <div className="screen" style={w ? accentVars(w.color) : undefined}>
       <header className="col" style={{ padding: '28px 24px 8px', gap: 2 }}>
-        <h1 className="page-title">Progress</h1>
+        <div className="row between" style={{ gap: 12 }}>
+          <h1 className="page-title">Progress</h1>
+          {w && (
+            <button
+              className="btn btn-tonal"
+              style={{ height: 40, padding: '0 16px 0 12px', borderRadius: 20, fontSize: 14, gap: 6 }}
+              onClick={() => go({ name: 'entry', workoutId: w.id })}
+            >
+              <PlusIcon />Add
+            </button>
+          )}
+        </div>
         <label style={{ position: 'relative', alignSelf: 'flex-start', marginTop: 8 }}>
           <span className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Workout</span>
           <select
