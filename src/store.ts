@@ -67,27 +67,11 @@ function seed(): Data {
       { id: uid(), reps: 15, name: 'Air squats' },
     ],
   };
-  // A few weeks of example history so the log has something to show.
-  const rounds = [14, 15, 15, 16, 16, 17, 17, 18];
-  const now = Date.now();
-  const sessions: Session[] = rounds.map((r, i) => {
-    const daysAgo = (rounds.length - 1 - i) * 7;
-    const avg = Math.round(1200 / (r + 0.4));
-    return {
-      id: uid(),
-      workoutId: cindy.id,
-      date: new Date(now - daysAgo * 864e5).toISOString(),
-      capSec: 1200,
-      rounds: r,
-      splits: Array.from({ length: r }, (_, k) => avg - 6 + Math.round((k / r) * 12)),
-      repsPerRound: 30,
-      notes: i === 3 ? 'Banded pull-ups' : '',
-    };
-  });
+  // New installs start with one example workout and an empty log.
   return {
     userName: '',
     workouts: [cindy],
-    sessions,
+    sessions: [],
     cues: { countdown: true, timeAlerts: true, vibrate: true, roundSound: true, keepScreenOn: true },
     featuredId: cindy.id,
   };

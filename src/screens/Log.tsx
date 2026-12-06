@@ -92,7 +92,7 @@ export function Log({ store, go, workoutId }: { store: Store; go: Go; workoutId?
           <div className="row between" style={{ alignItems: 'flex-start', gap: 8 }}>
             <div className="col">
               <span className="accent" style={{ fontSize: 40, lineHeight: 1, fontWeight: 900, fontStretch: '45%' }}>
-                {shown.length > 1 ? `${delta >= 0 ? '+' : ''}${delta} round${Math.abs(delta) === 1 ? '' : 's'}` : `${shown[0]?.rounds ?? 0} rounds`}
+                {shown.length > 1 ? `${delta >= 0 ? '+' : ''}${delta} round${Math.abs(delta) === 1 ? '' : 's'}` : shown.length ? `${shown[0].rounds} rounds` : '– rounds'}
               </span>
               <span className="muted" style={{ fontSize: 13, marginTop: 4 }}>
                 {shown.length ? `since ${fmtDate(shown[0].date, { month: 'short', day: 'numeric' })}` : 'No sessions in this range'}
@@ -125,7 +125,7 @@ export function Log({ store, go, workoutId }: { store: Store; go: Go; workoutId?
 
         <span className="section-title">History</span>
         <ul className="list">
-          {all.length === 0 && <li className="muted" style={{ padding: '8px 8px' }}>No sessions yet. Finish a workout to see it here.</li>}
+          {all.length === 0 && <li className="muted" style={{ padding: '8px 8px' }}>No sessions yet. Finish a workout or tap Add to log one.</li>}
           {[...all].reverse().map((s) => {
             const pr = s.id === prId;
             const avg = s.splits.length ? s.splits.reduce((a, b) => a + b, 0) / s.splits.length : 0;
