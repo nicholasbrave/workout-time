@@ -149,15 +149,15 @@ export function Timer({ store, go, workoutId }: { store: Store; go: Go; workoutI
         {w.moves.map((m) => `${m.reps} ${m.name.toLowerCase()}`).join(' · ')}
       </p>
 
-      <div className="spacer" />
+      {/* Fixed gap; the big button grows to fill the rest, so the space above it never varies. */}
 
       {finished ? (
-        <button className="btn btn-primary col" style={{ height: 200, borderRadius: 40, gap: 4, width: '100%' }} onClick={finish}>
+        <button className="btn btn-primary col" style={{ flex: 1, minHeight: 200, marginTop: 20, borderRadius: 40, gap: 4, width: '100%' }} onClick={finish}>
           <span className="condensed" style={{ fontSize: 56 }}>TIME!</span>
           <span style={{ fontSize: 17, fontWeight: 700 }}>Saved · see results</span>
         </button>
       ) : (
-        <div className="col" style={{ gap: 12 }}>
+        <div className="col" style={{ gap: 12, flex: 1, marginTop: 20 }}>
           <div className="row" style={{ gap: 12 }}>
             <button className="btn btn-tonal pill-md" style={{ flex: 1 }} onClick={undo} disabled={!marks.length}>
               <UndoIcon />Undo
@@ -167,7 +167,7 @@ export function Timer({ store, go, workoutId }: { store: Store; go: Go; workoutI
               {running ? 'Pause' : 'Resume'}
             </button>
           </div>
-          <button className="btn btn-primary btn-big col" style={{ height: 200, borderRadius: 40, gap: 2, width: '100%', touchAction: 'manipulation', position: 'relative', overflow: 'hidden' }} onClick={addRound}>
+          <button className="btn btn-primary btn-big col" style={{ flex: 1, minHeight: 200, borderRadius: 40, gap: 2, width: '100%', touchAction: 'manipulation', position: 'relative', overflow: 'hidden' }} onClick={addRound}>
             {pulse > 0 && <span key={pulse} className="flash" aria-hidden="true" />}
             <span className="condensed" style={{ fontSize: 64, lineHeight: 1 }}>+1 ROUND</span>
             <span style={{ fontSize: 15, fontWeight: 700 }}>Tap anywhere here</span>
